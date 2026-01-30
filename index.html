@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L9uitha لقيتها - Hns-RE2SD Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="L9uitha.jpg">
+    
+    <!-- Cache Control - Forces browser to refresh on every visit -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+<!-- Message Toast -->
+<div id="messageToast" class="message-toast"></div>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-wrapper">
+                    <img src="L9uitha.jpg" alt="L9uitha Logo" class="logo" />
+                </div>
+                <div>
+                    <h1 class="title">L9uitha لقيتها</h1>
+                    <p class="subtitle">Hns-RE2SD Lost & Found</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="btn-theme" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <div id="userInfo" class="user-info" style="display: none;">
+                    <div class="user-details">
+                        <p class="user-name" id="userName"></p>
+                        <p class="user-meta" id="userMeta"></p>
+                    </div>
+                    <button id="logoutBtn" class="btn-secondary">
+                        <span>Logout</span>
+                    </button>
+                </div>
+                <button id="authBtn" class="btn-primary">
+                    <span>Login / Sign Up</span>
+                </button>
+                <button id="postBtn" class="btn-primary" style="display: none;">
+                    <span>+ Post</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Search and Filters -->
+        <div class="search-section">
+            <div class="search-grid">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search items..." />
+                </div>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                </select>
+                <select id="locationFilter" class="filter-select">
+                    <option value="">All Locations</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="browse">
+                🔍 All Items (<span id="countAll">0</span>)
+            </button>
+            <button class="tab" data-tab="lost">
+                😢 Lost (<span id="countLost">0</span>)
+            </button>
+            <button class="tab" data-tab="found">
+                🎉 Found (<span id="countFound">0</span>)
+            </button>
+            <button class="tab" data-tab="myitems" id="myItemsTab" style="display: none;">
+                📋 My Posts (<span id="countMy">0</span>)
+            </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <img src="https://i.postimg.cc/L6X3p69M/Whats-App-Image-2025-01-07-at-12-07-47-0fa8f6a3.jpg" alt="Empty" class="empty-image" />
+            <h2>No Items Posted Yet</h2>
+            <p>Be the first to help the community by posting lost or found items!</p>
+            <button id="emptyPostBtn" class="btn-primary-large">
+                <span>+ Post First Item</span>
+            </button>
+        </div>
+
+        <!-- Items Grid -->
+        <div id="itemsGrid" class="items-grid"></div>
+
+        <!-- No Results -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <div class="no-results-icon">🔎</div>
+            <h3>No items found</h3>
+            <p>Try adjusting your search or filters</p>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <img src="L9uitha.jpg" class="footer-logo" alt="Footer Logo" />
+            <h3>L9uitha لقيتها</h3>
+        </div>
+        <p class="footer-text">Hns-RE2SD Lost & Found Service</p>
+        <p class="footer-subtext">Helping students reconnect with their belongings 💙</p>
+    </div>
+</footer>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="authTitle">🔐 Login</h2>
+            <button class="close-btn" id="closeAuthModal">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="authForm">
+                <!-- Login Fields (Always Visible) -->
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="authEmail" placeholder="your.name@hns-re2sd.dz" required />
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="authPassword" placeholder="Enter password (min 8 chars)" required />
+                </div>
+
+                <!-- Signup Fields (Hidden by default) -->
+                <div id="signupFields" style="display: none;">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="authName" placeholder="Enter your full name" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (Optional)</label>
+                        <input type="tel" id="authPhone" placeholder="+213 555 123 456" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="authSubmitBtn">Login</button>
+                <div class="form-toggle">
+                    <button type="button" id="toggleAuthMode" class="link-btn">
+                        Don't have an account? Sign Up
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Post Modal -->
+<div id="postModal" class="modal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2 id="postTitle">➕ Add New Item</h2>
+            <button class="close-btn" id="closePostModal">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="postForm">
+                <input type="hidden" id="editItemId" />
+
+                <div class="form-group">
+                    <label>Type *</label>
+                    <div class="type-buttons">
+                        <button type="button" class="type-btn active" data-type="lost">
+                            😢 I Lost Something
+                        </button>
+                        <button type="button" class="type-btn" data-type="found">
+                            🎉 I Found Something
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Image (Optional)</label>
+                    <div class="image-upload-box">
+                        <input type="file" id="itemImage" accept="image/*" />
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img id="previewImage" alt="Preview" />
+                            <button type="button" class="btn-remove-image" id="removeImageBtn">
+                                ✕ Remove
+                            </button>
+                        </div>
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <span class="upload-icon">📸</span>
+                            <p>Click to upload item image</p>
+                            <small>JPG, PNG up to 5MB (Optional)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Title *</label>
+                    <input type="text" id="itemTitle" placeholder="e.g., Black HP Laptop" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="itemDescription" rows="3" placeholder="Provide details to help identify the item..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="itemCategory" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Location *</label>
+                    <select id="itemLocation" required>
+                        <option value="">Select Location</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Phone (Optional)</label>
+                    <input type="tel" id="itemContact" placeholder="+213 555 123 456" />
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="postSubmitBtn">Post Item</button>
+                    <button type="button" class="btn-cancel" id="cancelPostBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+    <div class="bg-icon" style="top: 10%; left: 5%; animation-delay: 0s;">💻</div>
+    <div class="bg-icon" style="top: 25%; right: 15%; animation-delay: 1s;">📱</div>
+    <div class="bg-icon" style="bottom: 30%; left: 20%; animation-delay: 2s;">🔧</div>
+    <div class="bg-icon" style="top: 50%; right: 25%; animation-delay: 0.5s;">🎒</div>
+    <div class="bg-icon" style="bottom: 15%; right: 8%; animation-delay: 1.5s;">🔑</div>
+    <div class="bg-icon" style="top: 70%; left: 15%; animation-delay: 2.5s;">📚</div>
+    <div class="bg-icon" style="top: 35%; left: 40%; animation-delay: 1.8s;">⌚</div>
+    <div class="bg-icon" style="bottom: 50%; right: 40%; animation-delay: 0.8s;">🎧</div>
+    <div class="bg-icon" style="top: 80%; right: 30%; animation-delay: 3s;">📷</div>
+    <div class="bg-icon" style="bottom: 60%; left: 10%; animation-delay: 2.2s;">💳</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
